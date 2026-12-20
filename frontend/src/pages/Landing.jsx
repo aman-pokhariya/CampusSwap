@@ -333,14 +333,17 @@ function FinalCta() {
   );
 }
 
+// Colleges named after "Live at", by slug. The API also returns the demo campus and colleges that are
+// set up but not launched yet (like IIT Delhi), and the page shouldn't claim those.
+const LIVE_CAMPUSES = ["sst"];
+
 export default function Landing() {
   const [campuses, setCampuses] = useState([]);
 
   useEffect(() => {
     campusApi
       .list()
-      // The demo campus is for testing and demo accounts, so it isn't advertised.
-      .then(({ campuses }) => setCampuses(campuses.filter((campus) => campus.slug !== "demo")))
+      .then(({ campuses }) => setCampuses(campuses.filter((campus) => LIVE_CAMPUSES.includes(campus.slug))))
       .catch(() => setCampuses([]));
   }, []);
 
