@@ -127,9 +127,9 @@ photos are saved in `backend/uploads` (development only).
 2. **Render (API):** New → Blueprint → pick this repo; `render.yaml` sets everything up. Fill in the secret values it
    asks for: `MONGO_URI`, `CLIENT_URL` (your exact Vercel URL), `EMAIL_FROM` + `BREVO_API_KEY` (Render's free plan
    blocks SMTP, so use Brevo), and the three `CLOUDINARY_*` keys. `JWT_SECRET` is generated for you.
-3. **Vercel (web):** in `frontend/vercel.json`, replace `<your-render-app>` with your Render service name. Then import
-   the repo on Vercel with **Root Directory = `frontend`** and add the environment variable `VITE_SOCKET_URL` = your
-   Render URL (Vercel can't proxy WebSockets). Deploy.
+3. **Vercel (web):** put your Render URL in two files: `frontend/vercel.json` (the `/api` rewrite) and
+   `frontend/.env.production` (`VITE_SOCKET_URL`, for live chat, because Vercel can't proxy WebSockets). Then import
+   the repo on Vercel with **Root Directory = `frontend`** and deploy.
 4. Put the final Vercel URL in Render's `CLIENT_URL` and redeploy the API.
 5. From your machine (with `MONGO_URI` pointing at Atlas): `npm run seed`, then `npm run seed:demo`, then
    `npm run make-admin -- you@college.edu`.
