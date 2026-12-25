@@ -6,7 +6,7 @@ export const authApi = {
   resendOtp: (body) => unwrap(api.post("/auth/resend-otp", body)),
   login: (body) => unwrap(api.post("/auth/login", body)),
   logout: () => unwrap(api.post("/auth/logout")),
-  me: () => unwrap(api.get("/auth/me")),
+  me: () => unwrap(api.get("/auth/me", { background: true })),
   forgotPassword: (body) => unwrap(api.post("/auth/forgot-password", body)),
   resetPassword: (body) => unwrap(api.post("/auth/reset-password", body)),
 };

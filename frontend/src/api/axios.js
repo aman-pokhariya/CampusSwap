@@ -1,5 +1,6 @@
 import axios from "axios";
 import { toast } from "sonner";
+import { handleSleepingServer } from "./sleepingServer";
 
 // "/api" on the frontend's own origin: Vite proxies it to Express in development (vite.config.js),
 // and Vercel will do the same in production (Chunk 7).
@@ -8,6 +9,8 @@ const api = axios.create({
   withCredentials: true,
   timeout: 20000,
 });
+
+handleSleepingServer(api);
 
 // Every API helper returns the JSON body directly.
 export const unwrap = (request) => request.then((res) => res.data);
@@ -22,7 +25,8 @@ export const setupInterceptors = ({ isLoggedIn, onSessionLost }) => {
       const status = error.response?.status;
       const banned = error.response?.data?.code === "ACCOUNT_BANNED";
 
-      if (isLoggedIn() && (status === 401 || banned)) {
+      // A background request may have left before this person logged in, so its 401 isn't about them.
+      if (isLoggedIn() && !error.config?.background && (status === 401 || banned)) {
         onSessionLost();
         toast.error(error.response.data?.message || "Please log in again.");
       }

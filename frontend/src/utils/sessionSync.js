@@ -14,6 +14,16 @@ export const announceSession = (userId) => {
   }
 };
 
+// Was someone logged in here when this browser last heard? Only a hint: the cookie itself can't be read, and
+// it may have expired since.
+export const hadSession = () => {
+  try {
+    return Boolean(JSON.parse(localStorage.getItem(KEY))?.userId);
+  } catch {
+    return false;
+  }
+};
+
 export const onSessionAnnounced = (handler) =>
   window.addEventListener("storage", (event) => {
     if (event.key !== KEY || !event.newValue) return;
