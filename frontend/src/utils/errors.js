@@ -5,8 +5,13 @@ export const getErrorMessage = (error, fallback = "Something went wrong. Please 
 
   if (response) {
     if (response.data?.message) return response.data.message;
-    // The Vite proxy answers 5xx with no JSON body when Express isn't running.
-    if (response.status >= 500) return "Can't reach the server. Is the backend running?";
+    // No message means it isn't our API's answer. Render or Vercel answered in its place, because the server
+    // is asleep or restarting. In development it's the Vite proxy, because Express isn't running.
+    if (response.status >= 500 || response.status === 429) {
+      return import.meta.env.DEV
+        ? "Can't reach the server. Is the backend running?"
+        : "The server isn't answering yet. Please try again in a minute.";
+    }
     return fallback;
   }
 

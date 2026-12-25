@@ -37,9 +37,13 @@ export default function Signup() {
   useEffect(() => {
     campusApi
       .list()
-      .then(({ campuses }) => setCampuses(campuses))
-      .catch(() => setCampuses([]))
-      .finally(() => setCampusesLoaded(true));
+      .then(({ campuses }) => {
+        setCampuses(campuses);
+        setCampusesLoaded(true);
+      })
+      // Without the list we can't tell whether a domain is known, so the hint stays neutral. The server checks
+      // the email anyway.
+      .catch(() => {});
   }, []);
 
   const campus = useMemo(() => findCampusForEmail(campuses, form.email), [campuses, form.email]);
